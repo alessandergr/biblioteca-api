@@ -1,0 +1,26 @@
+# Sistema de Gestión de Biblioteca Universitaria (API REST)
+
+Proyecto desarrollado para el curso de Desarrollo de Componentes de Negocio (Idat). Implementa una API segura con Spring Boot para gestionar libros, usuarios y préstamos.
+
+## 📋 Características
+- **Tecnologías:** Java 21, Spring Boot 3.5, Spring Security, JWT, JPA, MySQL.
+- **Seguridad:** Autenticación vía Token (JWT) y autorización por Roles (ADMIN, USER).
+- **Base de Datos:** Relacional (MySQL).
+
+## 🚀 Instrucciones de Instalación
+1. Clonar el repositorio o descargar el código.
+2. Crear una base de datos en MySQL Workbench llamada `biblioteca_db`.
+3. Abrir el archivo `src/main/resources/application.properties` y actualizar la contraseña de MySQL.
+4. Ejecutar la clase principal `BibliotecaApiApplication.java`.
+
+## 🧪 Usuarios de Prueba (Automáticos)
+Al iniciar la app se crean los roles necesarios. Puedes registrar:
+- **Admin:** Usa el endpoint `/register` con rol `["ADMIN"]`.
+- **Alumno:** Usa el endpoint `/register` con rol `["USER"]`.
+
+## 📌 Endpoints Principales
+- `POST /api/auth/register` - Registrar usuarios.
+- `POST /api/auth/login` - Obtener Token.
+- `POST /api/libros` - Crear libro (Requiere Token ADMIN).
+- `POST /api/prestamos/registrar` - Prestar libro (Requiere Token ADMIN).
+- `GET /api/prestamos/mis-prestamos` - Ver mis libros (Requiere Token USER).
